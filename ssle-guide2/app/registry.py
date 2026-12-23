@@ -44,7 +44,6 @@ conf = SyncObjConf(
 
 # Fora da classe: o PySyncObj serializa os atributos do objeto ao compactar o log
 # (a cada 5 min) e um Lock nao e serializavel -> parava o Raft em todas as replicas.
-state_lock = threading.Lock()
 
 
 state_lock = threading.Lock()  # fora da classe: um Lock nao e serializavel

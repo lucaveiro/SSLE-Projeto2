@@ -165,6 +165,8 @@ Os testes correram no cluster do laboratório. Salvo indicação em contrário, 
 | Indisponibilidade | 8.71 s | nenhuma observada |
 | Estado depois da falha | perdido, refeito por *heartbeat* | preservado |
 
+A Ingestion tinha quatro instâncias no primeiro caso e duas no segundo, o que não altera o caminho medido, do cliente ao registry.
+
 Este teste não equivale a um crash. O Kubernetes retira logo o pod do serviço, mas o processo pode continuar vivo até cerca de 30 s, porque o Python, como processo principal do contentor, ignora o sinal de paragem.
 
 **Crash real do líder.** O contentor do líder foi terminado com `SIGKILL`, medindo leituras e escritas em simultâneo.
@@ -323,4 +325,4 @@ Repositório: <https://github.com/lucaveiro/SSLE-Projeto2>
 | Escalabilidade | `poc-p2-escala.sh` | `evidencia/p2-escala/` |
 | Simulação de valores plausíveis | `sim-plausiveis.py` | saída do próprio script |
 
-As execuções inválidas foram mantidas e identificadas: `quorum-run1-invalido.txt` (medida antes de os processos terminarem) e `p2-mecanismo-b-run1-maioria-atacante/` (as leituras legítimas foram rejeitadas por um erro de formatação decimal).
+A primeira execução do teste da botnet foi inválida, porque um erro de formatação decimal fez rejeitar as leituras legítimas. Foi mantida e identificada em `evidencia/p2-mecanismo-b-run1-maioria-atacante/`.
