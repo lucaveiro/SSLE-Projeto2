@@ -68,7 +68,7 @@ país.região.datacenter.rack.nó.serviço.instância
 pt.centro.dc-incus.k3s.k3s-node1.analytics-service.analytics-74d68df455-bx299
 ```
 
-O nome indica a localização física e lógica da instância e permite delegar responsabilidades por nível. Os novos eventos usam-no: cada linha `[QUARANTINE]` do Analytics identifica o dispositivo e a instância que tomou a decisão.
+O nome indica a localização física e lógica da instância e permite delegar responsabilidades por nível. Os novos eventos usam-no: cada linha `[QUARANTINE]` do Analytics identifica o dispositivo e a instância que tomou a decisão. É também pelo nome que a regra 100102 do Projeto 1 reconhece um registo vindo de um nó desconhecido, o que permite localizar depressa a origem de um incidente. Este nome é, porém, declarado pelo próprio elemento: sem autenticação, ajuda a investigar mas não serve de prova.
 
 No registry, a identidade passou a ser também um requisito do consenso. Cada réplica tem de conhecer as outras por um nome que não mude quando o pod é recriado com outro IP. O `StatefulSet` dá esses nomes (`registry-0`, `registry-1`, `registry-2`) através de DNS.
 
@@ -103,7 +103,7 @@ Na primeira árvore, o caminho mais simples, parar a única réplica, deixou de 
 
 ![ADTree do Mecanismo B: falsificar a média. A raiz é conjuntiva (AND).](images/adtree-b-analytics.png){width=82%}
 
-Na segunda árvore, os valores extremos vindos de uma minoria ficam cobertos. Restam dois caminhos: controlar a maioria das leituras ou usar valores plausíveis. Ambos são analisados na secção 5.
+Na segunda árvore, os valores extremos vindos de uma minoria ficam cobertos. Restam dois caminhos: controlar a maioria das leituras ou usar valores plausíveis. O primeiro é medido na secção 5 e o segundo é discutido na secção 6.
 
 # Approach to the Two Faults
 
