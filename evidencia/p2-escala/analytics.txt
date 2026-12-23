@@ -1,0 +1,10 @@
+=== B1: custo do filtro, tempo de CPU (2026-12-22 02:55:01)
+   100 leituras: media simples    0.006 ms   filtro robusto    0.070 ms
+  1000 leituras: media simples    0.121 ms   filtro robusto    0.858 ms
+ 10000 leituras: media simples    0.729 ms   filtro robusto    9.848 ms
+ 50000 leituras: media simples    4.054 ms   filtro robusto   54.020 ms
+=== B2: latência do /average completo (registry + storage + filtro)
+limit= 100 (count 100): p50   17.5 ms  p95   54.0 ms
+limit= 250 (count 250): p50   16.4 ms  p95   65.5 ms
+limit= 500 (count 500): p50   24.1 ms  p95   66.2 ms
+limit=1000 (count 1000): p50   40.4 ms  p95   68.8 ms

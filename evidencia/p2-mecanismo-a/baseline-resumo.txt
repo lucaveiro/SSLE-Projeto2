@@ -1,0 +1,5 @@
+pedidos: 200   falhados: 39   (19.5%)
+códigos de falha: {'000': 37, '404': 2}
+primeira falha: +0.61s após o crash
+última falha:   +9.32s após o crash
+janela de indisponibilidade: 8.71s

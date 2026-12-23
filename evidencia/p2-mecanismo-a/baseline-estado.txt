@@ -1,0 +1,9 @@
+=== Estado inicial (baseline) ===
+NAME                        READY   STATUS    RESTARTS      AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+registry-564797644c-4zs8t   1/1     Running   6 (81m ago)   7d    10.42.0.172   k3s-master   <none>           <none>
+Pod a matar: registry-564797644c-4zs8t
+Crash de registry-564797644c-4zs8t em 1797881654.134103418
+=== Estado final (baseline) ===
+NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE        NOMINATED NODE   READINESS GATES
+registry-564797644c-wqmg5   1/1     Running   0          52s   10.42.1.172   k3s-node1   <none>           <none>
+{'analytics-service': 1, 'ingestion-service': 4, 'storage-service': 1}
