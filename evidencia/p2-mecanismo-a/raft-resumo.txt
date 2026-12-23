@@ -1,0 +1,2 @@
+pedidos: 200   falhados: 0   (0.0%)
+nenhuma falha: descoberta sempre disponível durante o crash

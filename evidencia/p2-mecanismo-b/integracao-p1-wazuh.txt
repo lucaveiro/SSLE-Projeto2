@@ -1,0 +1,6 @@
+
+--
+2026 Dec 18 21:27:46 (k3s-master) any->/var/log/analytics-poll.log
+Rule: 100300 (level 12) -> 'SSLE: valor de temperatura fora da gama física válida (possível fraude de dados)'
+[ANOMALY] temperature out of physical range: max=666.0 avg=24.93
+

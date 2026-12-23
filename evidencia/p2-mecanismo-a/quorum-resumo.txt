@@ -1,0 +1,31 @@
+--- 1. antes: 3 de 3 réplicas  (02:10:49)
+raft:                      {"commit_idx":1525,"has_quorum":true,"last_applied":1525,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":7}
+clientes: descoberta       200
+registry-0: /ready         200
+registry-0: leitura local  200
+registry-0: escrita        200
+statefulset.apps/registry scaled
+pod/registry-1 condition met
+NAME         READY   STATUS    RESTARTS      AGE
+registry-0   0/1     Running   1 (27m ago)   71m
+--- 2. sem quórum: 1 de 3 réplicas  (02:11:28)
+raft:                      {"commit_idx":1535,"has_quorum":false,"last_applied":1535,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":0,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":7}
+clientes: descoberta       000
+registry-0: /ready         503
+registry-0: leitura local  200
+registry-0: escrita        503
+statefulset.apps/registry scaled
+descoberta recuperada 5s depois de repor as 3 réplicas
+Waiting for 2 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 3 new pods have been updated...
+--- 3. depois: 3 de 3 réplicas  (02:11:54)
+raft:                      {"commit_idx":1543,"has_quorum":true,"last_applied":1543,"leader":"registry-0.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"leader","term":8}
+clientes: descoberta       200
+registry-0: /ready         200
+registry-0: leitura local  200
+registry-0: escrita        200
+NAME         READY   STATUS    RESTARTS      AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+registry-0   1/1     Running   1 (27m ago)   71m   10.42.0.182   k3s-master   <none>           <none>
+registry-1   1/1     Running   0             23s   10.42.1.190   k3s-node1    <none>           <none>
+registry-2   1/1     Running   0             23s   10.42.1.191   k3s-node1    <none>           <none>

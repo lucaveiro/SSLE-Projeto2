@@ -1,0 +1,13 @@
+--- antes: acesso a partir de um pod qualquer
+registry-0  4321: ABERTA   5050: ABERTA
+registry-1  4321: ABERTA   5050: ABERTA
+registry-2  4321: ABERTA   5050: ABERTA
+descoberta (NodePort): 200
+raft: {"commit_idx":546,"has_quorum":true,"last_applied":546,"leader":"registry-0.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"leader","term":1}
+networkpolicy.networking.k8s.io/registry-raft-only-peers created
+--- depois da NetworkPolicy
+registry-0  4321: fechada (ConnectionRefusedError)   5050: ABERTA
+registry-1  4321: fechada (ConnectionRefusedError)   5050: ABERTA
+registry-2  4321: fechada (ConnectionRefusedError)   5050: ABERTA
+descoberta (NodePort): 200
+raft: {"commit_idx":553,"has_quorum":true,"last_applied":553,"leader":"registry-0.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"leader","term":1}

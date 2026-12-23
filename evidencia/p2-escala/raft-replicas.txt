@@ -1,0 +1,18 @@
+=== A: Raft com N réplicas (2026-12-22 02:52:02)
+--- N=1  quórum=1  tolera f=0
+escrita via lider      p50  101.5 ms  p95  103.2 ms  erros 0
+leitura (1 replica)    p50    2.6 ms  p95   28.9 ms  erros 0
+debito escritas (10 clientes)            87.6 pedidos/s
+debito leituras (10 clientes, todas)     99.5 pedidos/s
+--- N=3  quórum=2  tolera f=1
+escrita via lider      p50  103.1 ms  p95  104.9 ms  erros 0
+escrita via seguidor   p50  205.6 ms  p95  208.7 ms  erros 0
+leitura (1 replica)    p50    2.7 ms  p95   51.2 ms  erros 0
+debito escritas (10 clientes)            58.6 pedidos/s
+debito leituras (10 clientes, todas)    286.6 pedidos/s
+--- N=5  quórum=3  tolera f=2
+escrita via lider      p50  103.7 ms  p95  107.5 ms  erros 0
+escrita via seguidor   p50  206.1 ms  p95  208.7 ms  erros 0
+leitura (1 replica)    p50    2.7 ms  p95   58.6 ms  erros 0
+debito escritas (10 clientes)            56.8 pedidos/s
+debito leituras (10 clientes, todas)    491.8 pedidos/s

@@ -1,0 +1,3 @@
+[ANOMALY] temperature out of physical range: max=666.0 avg=24.95
+[ANOMALY] temperature out of physical range: max=666.0 avg=24.94
+[ANOMALY] temperature out of physical range: max=666.0 avg=24.93

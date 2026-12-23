@@ -1,0 +1,19 @@
+# Projeto 2: a porta Raft (4321) nao tem autenticacao e usa pickle.
+# So as proprias replicas do registry lhe podem chegar.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: registry-raft-only-peers
+  namespace: ssle
+spec:
+  podSelector:
+    matchLabels: {app: registry}
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - {protocol: TCP, port: 5050}
+    - from:
+        - podSelector:
+            matchLabels: {app: registry}
+      ports:
+        - {protocol: TCP, port: 4321}

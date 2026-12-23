@@ -1,0 +1,20 @@
+=== 2026-12-22 02:29:49 registo falso: xx.evil.p2.storage-service.raft022949 -> http://10.255.255.184:9999
+{"message":"xx.evil.p2.storage-service.raft022949 registered"}
+ HTTP 200
++1s: presente em 3 réplicas
++3s: presente em 0 réplicas
+máximo de réplicas com o registo falso: 3
+removido de todas ao fim de ~3s
+=== log do registry
+[+] xx.evil.p2.storage-service.raft022949 -> http://10.255.255.184:9999
+[-] xx.evil.p2.storage-service.raft022949 unregistered
+=== alertas Wazuh
+2026 Dec 22 02:29:51 (k3s-master) any->/var/log/registry-stream.log
+Rule: 100102 (level 12) -> 'SSLE: registo malicioso de storage-service (nó desconhecido)'
+[+] xx.evil.p2.storage-service.raft022949 -> http://10.255.255.184:9999
+--
+2026 Dec 22 02:29:51 (k3s-master) any->/var/log/registry-stream.log
+Rule: 100103 (level 10) -> 'SSLE: remoção de storage-service detetada (possível DoS via unregister)'
+[-] xx.evil.p2.storage-service.raft022949 unregistered
+=== storage-service no fim
+['pt.centro.dc-incus.k3s.k3s-node1.storage-service.storage-7fdd89f79c-77q5b']

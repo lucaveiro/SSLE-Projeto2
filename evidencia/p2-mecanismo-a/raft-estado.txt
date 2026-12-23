@@ -1,0 +1,19 @@
+=== Estado inicial (raft) ===
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+registry-0   1/1     Running   0          18m   10.42.0.181   k3s-master   <none>           <none>
+registry-1   1/1     Running   0          18m   10.42.1.186   k3s-node1    <none>           <none>
+registry-2   1/1     Running   0          18m   10.42.1.187   k3s-node1    <none>           <none>
+registry-0: {"commit_idx":298,"has_quorum":true,"last_applied":298,"leader":"registry-0.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"leader","term":2}
+registry-1: {"commit_idx":298,"has_quorum":true,"last_applied":298,"leader":"registry-0.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-1.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":2}
+registry-2: {"commit_idx":298,"has_quorum":true,"last_applied":298,"leader":"registry-0.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-2.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":2}
+Pod a matar: registry-0
+Crash de registry-0 em 1797901224.981380735
+=== Estado final (raft) ===
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+registry-0   1/1     Running   0          51s   10.42.0.182   k3s-master   <none>           <none>
+registry-1   1/1     Running   0          19m   10.42.1.186   k3s-node1    <none>           <none>
+registry-2   1/1     Running   0          19m   10.42.1.187   k3s-node1    <none>           <none>
+registry-0: {"commit_idx":315,"has_quorum":true,"last_applied":315,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":4}
+registry-1: {"commit_idx":315,"has_quorum":true,"last_applied":315,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-1.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":4}
+registry-2: {"commit_idx":315,"has_quorum":true,"last_applied":315,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-2.registry-raft.ssle.svc.cluster.local:4321","state":"leader","term":4}
+{'analytics-service': 1, 'ingestion-service': 2, 'storage-service': 1}
