@@ -50,3 +50,7 @@ Se vier do Projeto 1, apagar primeiro o registry antigo: `kubectl -n ssle delete
 
 Os testes de integração precisam também do Wazuh e do contentor `attacker` do Projeto 1.
 Os scripts param pods do registry de propósito: usar só em laboratório.
+
+## Video Demo
+
+https://github.com/lucaveiro/SSLE-Projeto2/releases/tag/Demo-Video
