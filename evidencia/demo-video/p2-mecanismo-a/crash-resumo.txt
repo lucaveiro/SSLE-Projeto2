@@ -1,0 +1,19 @@
+=== Antes ===
+registry-0: {"commit_idx":327,"has_quorum":true,"last_applied":327,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":3}
+registry-1: {"commit_idx":327,"has_quorum":true,"last_applied":327,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-1.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":3}
+registry-2: {"commit_idx":327,"has_quorum":true,"last_applied":327,"leader":"registry-2.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-2.registry-raft.ssle.svc.cluster.local:4321","state":"leader","term":3}
+Líder a matar: registry-2 (k3s-node1, contentor d2b2b888aa33a366bcb0c080a8da438adfe91afbf268be1bb67eeb56aa066ca8)
+=== Resultado (SIGKILL ao líder) ===
+leituras: 200 pedidos, 2 falhados ['000']
+   primeira falha +0.52s, última +1.00s após o crash
+escritas: 97 pedidos, 2 falhados ['000', '503']
+   primeira falha +0.58s, última +0.83s após o crash
+   maior intervalo entre escritas confirmadas: 2.14s (a partir de +0.36s)
+=== Depois ===
+registry-0: {"commit_idx":440,"has_quorum":true,"last_applied":440,"leader":"registry-1.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-0.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":5}
+registry-1: {"commit_idx":440,"has_quorum":true,"last_applied":440,"leader":"registry-1.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-1.registry-raft.ssle.svc.cluster.local:4321","state":"leader","term":5}
+registry-2: {"commit_idx":440,"has_quorum":true,"last_applied":440,"leader":"registry-1.registry-raft.ssle.svc.cluster.local:4321","partners_connected":2,"partners_total":2,"self":"registry-2.registry-raft.ssle.svc.cluster.local:4321","state":"follower","term":5}
+NAME         READY   STATUS    RESTARTS        AGE
+registry-0   1/1     Running   4 (7m23s ago)   5d13h
+registry-1   1/1     Running   1 (15m ago)     3d21h
+registry-2   1/1     Running   3 (54s ago)     5d12h
