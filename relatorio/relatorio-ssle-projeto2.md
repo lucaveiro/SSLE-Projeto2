@@ -95,11 +95,11 @@ O cluster manteve o quórum e a descoberta continuou a responder. A política re
 
 ## Attack and Defense Trees
 
-As árvores seguem a notação de Kordy et al. [4]: elipses vermelhas para ataques, retângulos verdes para defesas e linhas pontilhadas para contramedidas. As defesas a tracejado são possíveis melhorias que não foram implementadas.
+As árvores seguem a notação de Kordy et al.: elipses vermelhas para ataques, retângulos verdes para defesas e linhas pontilhadas para contramedidas. As defesas a tracejado são possíveis melhorias que não foram implementadas.
 
 ![ADTree do Mecanismo A: impedir a descoberta de serviços. Os filhos da raiz são alternativos (OR).](images/adtree-a-registry.png){width=100%}
 
-Na primeira árvore, o caminho mais simples, parar a única réplica, deixou de ser suficiente. O atacante passa a precisar de parar duas réplicas, provocar uma falha comum às três ou atacar a integridade do registo em vez da disponibilidade.
+Na primeira árvore, o caminho mais simples, parar a única réplica, deixou de ser suficiente. O atacante passa a precisar de parar duas réplicas, provocar uma falha comum às três ou registar um serviço falso, em vez de tentar parar o registry.
 
 ![ADTree do Mecanismo B: falsificar a média. A raiz é conjuntiva (AND).](images/adtree-b-analytics.png){width=82%}
 
@@ -115,7 +115,7 @@ Na segunda árvore, os valores extremos vindos de uma minoria ficam cobertos. Re
 
 **Como pode ser explorada?** Basta parar um pod. No teste de referência, a sua remoção forçada deixou a descoberta indisponível durante 8.71 s.
 
-**Em que consiste o mecanismo?** O registry passou a três réplicas coordenadas pelo algoritmo Raft [1], através da biblioteca PySyncObj.
+**Em que consiste o mecanismo?** O registry passou a três réplicas coordenadas pelo algoritmo Raft, através da biblioteca PySyncObj.
 
 - **Escritas** (`/register`, `/unregister` e remoções por *health check*): são comandos no log replicado. Só se aplicam depois de confirmados por uma maioria (2 de 3). Uma réplica que não seja a líder reencaminha o comando.
 - **Leituras** (`/services`): qualquer réplica responde com o seu estado local, o que permite escalar as leituras.
@@ -135,13 +135,13 @@ def put(self, name, instance_id, url, location, ts):
 
 **Qual é a ameaça?** Um conjunto de dispositivos falsos (*botnet*) escreve leituras inventadas para alterar a média. É a Ameaça 3 do Projeto 1.
 
-**Porque é relevante?** A média é o produto do sistema. Se for falsificável, as decisões tomadas com base nela também o são.
+**Porque é relevante?** A média é o produto do sistema. Se estiver errada, as decisões tomadas com base nela também vão estar.
 
 **Como pode ser explorada?** O atacante lê no registry o endereço interno do Storage e escreve diretamente em `POST /store`, contornando a validação da Ingestion. Com a média simples, um único valor extremo basta para alterar o resultado.
 
 **Em que consiste o mecanismo?** O Analytics analisa cada janela de leituras em três passos:
 
-1. **Deteção.** Calcula a mediana (o valor do meio) e a distância típica das leituras à mediana, o desvio absoluto mediano (MAD). Uma leitura é suspeita se estiver a mais de cerca de cinco vezes essa distância. É o limiar proposto por Iglewicz e Hoaglin [2], definido no código por `MAD_K = 3.5`.
+1. **Deteção.** Calcula a mediana (o valor do meio) e a distância típica das leituras à mediana, o desvio absoluto mediano (MAD). Uma leitura é suspeita se estiver a mais de cerca de cinco vezes essa distância. É o limiar proposto por Iglewicz e Hoaglin, definido no código por `MAD_K = 3.5`.
 2. **Correção.** A média oficial usa só as leituras aceites. O valor sem correção continua disponível em `average_raw`.
 3. **Quarentena.** Um dispositivo com pelo menos três leituras, das quais metade ou mais suspeitas, é excluído dessa janela e registado no log.
 
@@ -187,7 +187,7 @@ O `term` é o número do mandato e aumenta a cada eleição tentada. Não há me
 | Leitura direta à réplica viva | `200` |
 | Escrita | `503` |
 
-Sem maioria, o sistema prefere parar a aceitar escritas que poderiam divergir. É uma escolha de consistência sobre disponibilidade, no sentido do teorema CAP [3]. A descoberta voltou 5 s depois de repostas as réplicas, com o estado anterior.
+Sem maioria, o sistema prefere parar a aceitar escritas que poderiam divergir. É uma escolha de consistência sobre disponibilidade, no sentido do teorema CAP. A descoberta voltou 5 s depois de repostas as réplicas, com o estado anterior.
 
 ## Mecanismo B: eficácia
 
@@ -226,7 +226,7 @@ Cada serviço volta a registar-se a cada 15 s. Com três réplicas, a cerca de 5
 
 No primeiro caso, o alerta do Projeto 1 continua a disparar porque o Analytics devolve o máximo sem filtrar, e o valor médio registado no mesmo evento já é o corrigido.
 
-No segundo caso, o registo falso foi aceite e copiado para as três réplicas, porque o Raft não avalia se um comando é legítimo. O Projeto 1 detetou-o e, cerca de 3 s depois do ataque, já não existia em nenhuma. A resposta automática precisou de um só pedido, que o consenso propagou. A própria remoção gerou um segundo alerta (regra 100103), um falso positivo causado pela resposta do sistema.
+No segundo caso, o registo falso foi aceite e copiado para as três réplicas, porque o Raft não avalia se um comando é legítimo. O Projeto 1 detetou-o e, cerca de 3 s depois do ataque, já não existia em nenhuma. Bastou um pedido para o remover, porque o Raft aplicou a remoção nas três réplicas. A própria remoção gerou um segundo alerta (regra 100103), um falso positivo causado pela resposta do sistema.
 
 ![Alertas no Wazuh (recorte do Threat Hunting, com o espaço vazio removido): em cima, o registo falso (100102) de 22/12; abaixo, os da leitura forjada (100300) de 18/12.](images/wazuh-alertas.png){width=100%}
 
@@ -246,7 +246,7 @@ A ligação ao Projeto 1 mostrou que as duas abordagens se completam. A tolerân
 
 **Falha comum às três réplicas.** Na primeira versão que instalei, as três réplicas deixaram de funcionar ao mesmo tempo, cerca de cinco minutos depois do arranque. A causa era um erro de programação e, como todas corriam o mesmo código, falharam todas da mesma maneira. O erro foi corrigido, mas mostrou-me que ter três cópias não protege contra um problema que existe em todas elas. As técnicas de diversificação, também abordadas na unidade curricular, servem para estes casos.
 
-**Réplicas maliciosas.** O Raft parte do princípio de que uma réplica pode parar, mas nunca mentir. Tolerar uma réplica que mente (falha bizantina) exigiria quatro réplicas e outro protocolo [5].
+**Réplicas maliciosas.** O Raft parte do princípio de que uma réplica pode parar, mas nunca mentir. Tolerar uma réplica que mente (falha bizantina) exigiria quatro réplicas e outro protocolo.
 
 **Valores falsos mas plausíveis.** O sensor real varia entre 20 e 30 °C, o que torna larga a margem de aceitação. Numa simulação fora do cluster, 30% de leituras fixas em 35 °C desviaram a média cerca de 3 °C sem qualquer quarentena.
 
@@ -263,20 +263,6 @@ A ligação ao Projeto 1 mostrou que as duas abordagens se completam. A tolerân
 2. Acrescentar um terceiro nó, com uma réplica do registry em cada um.
 3. Comparar cada dispositivo com o seu próprio histórico, para detetar desvios plausíveis.
 4. Replicar o Storage e testar diversificação, com implementações diferentes do registry.
-
-# Referências {-}
-
-[1] D. Ongaro e J. Ousterhout, "In Search of an Understandable Consensus Algorithm", *USENIX Annual Technical Conference*, 2014.
-
-[2] B. Iglewicz e D. Hoaglin, *How to Detect and Handle Outliers*, ASQC Quality Press, 1993.
-
-[3] S. Gilbert e N. Lynch, "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services", *ACM SIGACT News*, 33(2), 2002.
-
-[4] B. Kordy, S. Mauw, S. Radomirović e P. Schweitzer, "Foundations of Attack–Defense Trees", *FAST*, 2010.
-
-[5] L. Lamport, R. Shostak e M. Pease, "The Byzantine Generals Problem", *ACM TOPLAS*, 4(3), 1982.
-
-[6] PySyncObj, biblioteca de replicação Raft em Python, <https://github.com/bakwc/PySyncObj>.
 
 # Anexo A — Repositório e evidências {-}
 
